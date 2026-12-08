@@ -323,12 +323,12 @@ body{margin:0;background:#0d0b0a}
 </div>
 <script>
 (function(){try{
-if(typeof IntersectionObserver==='undefined')return;
 var els=[].slice.call(document.querySelectorAll('.sec .head, .pc, .rv, .redset>article, .acc>article, .home, .cap, .foot>*, .duo>.frame, .minis>figure'));
 els.forEach(function(el){el.classList.add('reveal');});
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
-els.forEach(function(el){io.observe(el);});
-}catch(e){}})();
+var t=0;function check(){t=0;var h=window.innerHeight*0.94;els=els.filter(function(el){if(el.getBoundingClientRect().top<h){el.classList.add('in');return false;}return true;});if(!els.length){removeEventListener('scroll',on);removeEventListener('resize',on);}}
+function on(){if(!t)t=requestAnimationFrame(check);}
+addEventListener('scroll',on,{passive:true});addEventListener('resize',on);check();
+}catch(e){[].forEach.call(document.querySelectorAll('.reveal'),function(el){el.classList.add('in');});}})();
 </script>
 </body>
 </html>
